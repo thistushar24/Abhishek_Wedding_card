@@ -16,13 +16,15 @@ async function recordCinematicVideo() {
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
   });
 
-  // Create context with smartphone viewport (iPhone 14 Pro aspect ratio, 2x Retina scale for crisp HD)
+  // EXACT same dimensions for viewport and recordVideo size guarantees 0% blank screen / black bars!
+  const width = 540;
+  const height = 1170;
+
   const context = await browser.newContext({
-    viewport: { width: 430, height: 932 },
-    deviceScaleFactor: 2,
+    viewport: { width, height },
     recordVideo: {
       dir: videoDir,
-      size: { width: 860, height: 1864 }, // HD 9:16 Vertical Video
+      size: { width, height }, // Exactly matches viewport width/height
     },
   });
 
@@ -30,6 +32,19 @@ async function recordCinematicVideo() {
 
   console.log("🌐 Navigating to http://localhost:3000...");
   await page.goto("http://localhost:3000", { waitUntil: "networkidle" });
+
+  // Hide the Next.js dev tool 'N' badge logo and any overlays in bottom left corner
+  console.log("🧹 Removing Next.js dev badge and UI overlays...");
+  await page.addStyleTag({
+    content: `
+      nextjs-portal, nextjs-dev-tools-button, [data-nextjs-toast], #__next-build-watcher, [class*="nextjs"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+    `,
+  });
 
   console.log("✨ Recording Loading Screen (Lotus bloom, Om, Sudarshan Chakra)...");
   await page.waitForTimeout(4200);
@@ -39,6 +54,10 @@ async function recordCinematicVideo() {
 
   console.log("📜 Starting cinematic 60 FPS smooth scroll through all sections...");
   await page.evaluate(async () => {
+    // Also remove the Next.js portal DOM element directly if present
+    const portal = document.querySelector("nextjs-portal");
+    if (portal) portal.remove();
+
     return new Promise((resolve) => {
       let totalScroll = 0;
       const stepDistance = 4; // 4px per frame (~240px per second)
