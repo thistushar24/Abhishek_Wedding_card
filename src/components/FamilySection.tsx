@@ -7,7 +7,6 @@ const familyMembers = [
   { name: "Bhogendra Sharma", nepali: "भोगेन्द्र शर्मा", relation: "Father of the Groom (वरका पिता)" },
   { name: "Anita Devi", nepali: "अनिता देवी", relation: "Mother of the Groom (वरकी माता)" },
   { name: "Anish Sharma", nepali: "अनिश शर्मा", relation: "Brother (दाजु / भाइ)" },
-  { name: "Kishan Thakur", nepali: "किशन ठाकुर", relation: "Beloved Family (परिवार)" },
   { name: "Aradhya Thakur", nepali: "आराध्या ठाकुर", relation: "Beloved Family (परिवार)" },
   { name: "Agastya Thakur", nepali: "अगस्त्य ठाकुर", relation: "Beloved Family (परिवार)" },
 ];
